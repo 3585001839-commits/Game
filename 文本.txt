@@ -1,0 +1,47 @@
+game.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Click Game</title>
+</head>
+
+<body style="text-align:center;font-family:Arial">
+
+<h1>⚡ Click Game</h1>
+<p>10秒内点击按钮得分</p>
+
+<h2>Score: <span id="score">0</span></h2>
+<h2>Time: <span id="time">10</span></h2>
+
+<button onclick="clickGame()" style="font-size:30px;padding:20px">
+CLICK
+</button>
+
+<script>
+
+let score=0
+let time=10
+
+function clickGame(){
+score++
+document.getElementById("score").innerText=score
+}
+
+let timer=setInterval(()=>{
+
+time--
+document.getElementById("time").innerText=time
+
+if(time==0){
+clearInterval(timer)
+alert("Game Over! Score: "+score)
+}
+
+},1000)
+
+</script>
+
+</body>
+</html>
